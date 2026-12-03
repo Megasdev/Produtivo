@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Produtivo — olhe em volta, fale o que vê</title>
+  <meta name="description" content="Fale o que você vê no ambiente e o Produtivo transforma em checklist do que arrumar." />
+  <meta name="theme-color" content="#F3F0E8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0C1A12" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Produtivo" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+    <header class="top">
+      <div class="top-row">
+        <p class="date" id="date">—</p>
+        <button class="icon-btn" id="menu-btn" aria-label="Opções">
+          <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+        </button>
+      </div>
+      <h1 class="title">Produtivo<span class="dot">.</span></h1>
+      <p class="subtitle" id="subtitle">Olhe em volta. Fale o que vê.</p>
+    </header>
+
+    <section class="progress-card" id="progress-card" aria-label="Progresso">
+      <div class="ring" id="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="52" />
+          <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="ring-label"><span id="ring-pct">0</span><small>%</small></div>
+      </div>
+      <div class="progress-text">
+        <p class="progress-big" id="progress-big">Nada listado ainda</p>
+        <p class="progress-small" id="progress-small">Toque no microfone e comece a varredura.</p>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Filtro">
+      <button role="tab" class="tab is-active" data-filter="pending" id="tab-pending">A fazer <b id="count-pending">0</b></button>
+      <button role="tab" class="tab" data-filter="done" id="tab-done">Feito <b id="count-done">0</b></button>
+      <button role="tab" class="tab" data-filter="all" id="tab-all">Tudo <b id="count-all">0</b></button>
+      <span class="tab-pill" id="tab-pill" aria-hidden="true"></span>
+    </nav>
+
+    <section class="list" id="list" aria-live="polite"></section>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty-art" aria-hidden="true">
+        <svg viewBox="0 0 160 120">
+          <ellipse cx="80" cy="104" rx="58" ry="8" class="e-shadow"/>
+          <rect x="34" y="40" width="92" height="60" rx="14" class="e-box"/>
+          <path d="M34 54h92" class="e-line"/>
+          <path d="M62 74l12 12 24-26" class="e-check"/>
+          <circle cx="128" cy="30" r="6" class="e-spark"/>
+          <circle cx="30" cy="26" r="4" class="e-spark"/>
+          <circle cx="140" cy="62" r="3" class="e-spark"/>
+        </svg>
+      </div>
+      <p class="empty-title" id="empty-title">Seu espaço, em lista.</p>
+      <p class="empty-text" id="empty-text">Toque no microfone, olhe em volta e vá falando: <em>“roupa na cadeira, fone fora do lugar, relógio sem carregar…”</em></p>
+    </div>
+  </main>
+
+  <!-- Dock -->
+  <footer class="dock">
+    <button class="dock-btn" id="type-btn" aria-label="Digitar itens">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+    </button>
+    <button class="mic" id="mic-btn" aria-label="Falar o que você vê">
+      <span class="mic-halo"></span>
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+    </button>
+    <button class="dock-btn" id="sweep-btn" aria-label="Nova varredura">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+    </button>
+  </footer>
+
+  <!-- Captura (voz / texto) -->
+  <section class="capture" id="capture" aria-hidden="true" role="dialog" aria-label="Capturar itens">
+    <div class="capture-glow" aria-hidden="true"></div>
+    <header class="capture-top">
+      <button class="cap-close" id="cap-close" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="cap-status" id="cap-status"><span class="rec-dot"></span><span id="cap-status-text">Ouvindo…</span></p>
+      <button class="cap-mode" id="cap-mode" aria-label="Alternar voz/teclado">Teclado</button>
+    </header>
+
+    <div class="capture-body">
+      <p class="cap-hint" id="cap-hint">Olhe em volta e vá falando o que está fora do lugar. Sem pressa, sem limite.</p>
+      <div class="transcript" id="transcript" aria-live="polite"><span class="final" id="t-final"></span><span class="interim" id="t-interim"></span></div>
+      <textarea class="cap-input" id="cap-input" rows="5" placeholder="roupa na cadeira, livros fora do lugar, relógio sem carregar, copo na mesa…" hidden></textarea>
+
+      <div class="found">
+        <p class="found-title"><span id="found-count">0</span> <span id="found-label">itens reconhecidos</span></p>
+        <ul class="chips" id="chips"></ul>
+      </div>
+    </div>
+
+    <footer class="capture-bottom">
+      <div class="wave" id="wave" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="cap-actions">
+        <button class="cap-secondary" id="cap-toggle">Pausar</button>
+        <button class="cap-primary" id="cap-done" disabled>Adicionar <span id="cap-done-n">0</span></button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Menu -->
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+  <section class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-label="Opções">
+    <span class="sheet-grip" aria-hidden="true"></span>
+    <button class="sheet-item" id="act-clear-done"><span>🧹</span>Limpar itens feitos</button>
+    <button class="sheet-item" id="act-check-all"><span>✅</span>Marcar tudo como feito</button>
+    <button class="sheet-item danger" id="act-reset"><span>🗑️</span>Apagar tudo e recomeçar</button>
+    <p class="sheet-foot">Dica: deslize um item pra esquerda pra apagar. Toque no texto pra editar.</p>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-text"></span><button id="toast-action" hidden>Desfazer</button></div>
+
+  <script src="js/parser.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
